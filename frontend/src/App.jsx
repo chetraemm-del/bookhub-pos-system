@@ -7,7 +7,7 @@ import { Toaster } from "react-hot-toast";
 import Signin from "./pages/auth/Signin";
 import CreateCustomer from "./pages/customer/CreateCustomer";
 import EditCustomer from "./pages/customer/EditCustomer";
-import Supplier from "./pages/supplier/supplier";
+import Supplier from "./pages/supplier/Supplier.jsx";
 import CreateSupplier from "./pages/supplier/CreateSupplier";
 import EditSupplier from "./pages/supplier/EditSupplier";
 import Category from "./pages/category/Category";
