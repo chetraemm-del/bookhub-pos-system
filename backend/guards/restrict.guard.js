@@ -5,7 +5,9 @@ const restrict = (...allowedRoles) =>(req, res, next) => {
             error: "Unauthorized"
         })
     }
-    const { role } = req.user
+    const role = typeof req.user.role === "string"
+        ? req.user.role.trim().toLowerCase()
+        : ""
     if(role == 'super' || allowedRoles.includes(role)){
         return next()
     }

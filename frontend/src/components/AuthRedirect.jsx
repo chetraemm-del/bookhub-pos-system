@@ -1,7 +1,9 @@
 import { useCurrent } from '../hooks/auth/useCurrent'
 import { Navigate } from 'react-router-dom'
+import { normalizeRole } from '../util/normalizeRole'
 function AuthRedirect({children}) {
     const {data, isLoading} = useCurrent()
+    const role = normalizeRole(data?.role)
     if(isLoading){
             return (
                 <div className='flex min-h-screen h-full justify-center items-center'>
@@ -11,9 +13,9 @@ function AuthRedirect({children}) {
     }
 
     if(data && isLoading == false){
-            if(data?.role === 'admin' || data?.role === "super"){
+            if(role === 'admin' || role === "super"){
                 return <Navigate to="/" />
-            }else if(data?.role === "cashier"){
+            }else if(role === "cashier"){
                 return <Navigate to="/cashier/pos" />
             }else{
                 return <Navigate to="/aunthorization" />

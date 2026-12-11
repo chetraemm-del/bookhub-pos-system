@@ -80,6 +80,14 @@ function App() {
                 </Protected>
               }
             ></Route>
+          <Route
+            path="/cashier/pos"
+            element={
+              <Protected allowedRole={["cashier"]}>
+                <POS />
+              </Protected>
+            }
+          ></Route>
           <Route path="/signin" element={<AuthRedirect><Signin /></AuthRedirect>}></Route>
           <Route path="/aunthorization" element={<Unauthorization />}></Route>
             <Route path="*" element={<NotFound />}></Route>

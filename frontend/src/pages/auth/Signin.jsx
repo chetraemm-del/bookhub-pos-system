@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSignin } from "../../hooks/auth/useSignin";
 import toast from "react-hot-toast";
+import { normalizeRole } from "../../util/normalizeRole";
 
 function Signin() {
     const navigate = useNavigate();
@@ -17,12 +18,11 @@ function Signin() {
         const res = await signin(email, password);
 
         if (res?.success) {
-            if (
-                res?.result?.role === "admin" ||
-                res?.result?.role === "super"
-            ) {
+            const role = normalizeRole(res?.result?.role);
+
+            if (role === "admin" || role === "super") {
                 navigate("/");
-            } else if (res?.result?.role === "cashier") {
+            } else if (role === "cashier") {
                 navigate("/cashier/pos");
             } else {
                 navigate("/aunthorization");
