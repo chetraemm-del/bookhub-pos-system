@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { BiSearch } from "react-icons/bi";
 import {
@@ -31,10 +30,14 @@ function POS() {
   const { checkStock } = useCheckStock();
   const { data: customers } = useQuery("customers", "", 1, 100);
   const { data: categories } = useQuery("categories", "", 1, 100);
-  const {
-    data: products,
-    isLoading: isProductLoading,
-  } = useQuery("products", search, 1, 100, false, condition);
+  const { data: products, isLoading: isProductLoading } = useQuery(
+    "products",
+    search,
+    1,
+    100,
+    false,
+    condition,
+  );
 
   const handleAddToCart = async (item) => {
     const exist = carts.find((el) => el.product === item._id);
@@ -95,29 +98,37 @@ function POS() {
   };
 
   const handleAddPayment = async (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    if (carts.length <= 0) {
-      toast.error("Please add product to the cart!");
-      return;
-    }
+  if (carts.length <= 0) {
+    toast.error("Please add product to the cart!");
+    return;
+  }
 
-    const data = {
-      customer,
-      totalCost,
-      paidAmount,
-      items: carts,
-    };
-
-    const res = await create(data);
-    console.log(res);
-
-    if (res) {
-      clearForm();
-      toast.success("Sale Created successfully!");
-      window.open(`/sale/invoice/${res?.result?._id}`);
-    }
+  const data = {
+    customer,
+    totalCost,
+    paidAmount,
+    items: carts,
   };
+
+  const res = await create(data);
+  console.log("Create Sale Response:", res);
+
+  if (res) {
+    clearForm();
+    toast.success("Sale Created successfully!");
+
+    const saleId = res?.result?._id;
+
+    if (saleId) {
+      window.open(`/sale/invoice/${saleId}`, "_blank");
+    } else {
+      console.error("Sale ID not found in response:", res);
+      toast.error("Sale created, but Invoice ID was not found!");
+    }
+  }
+};
 
   function clearForm() {
     setPaidAmount(0);
@@ -142,11 +153,7 @@ function POS() {
   return (
     <>
       {/* Payment Modal */}
-      <Modal
-        open={isOpenModal}
-        title="Add Payment"
-        onClose={clearForm}
-      >
+      <Modal open={isOpenModal} title="Add Payment" onClose={clearForm}>
         <form onSubmit={handleAddPayment} className="space-y-4">
           <div>
             <label className="mb-1.5 block text-sm font-medium text-gray-700">
@@ -251,9 +258,7 @@ function POS() {
             <div className="rounded-xl border border-[#E8E4DB] bg-white p-4 shadow-sm">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h2 className="font-semibold text-[#303B25]">
-                    Products
-                  </h2>
+                  <h2 className="font-semibold text-[#303B25]">Products</h2>
                   <p className="text-xs text-gray-500">
                     Browse and select products
                   </p>
@@ -328,7 +333,11 @@ function POS() {
                     <div className="aspect-square overflow-hidden bg-[#F8F5EF] p-2">
                       <img
                         className="h-full w-full rounded-lg object-cover transition-transform group-hover:scale-105"
-                        src={`${apiUrl}/upload/${item.imageUrl}`}
+                        src={
+                          item.imageUrl?.startsWith("http")
+                            ? item.imageUrl
+                            : `${apiUrl}/upload/${item.imageUrl}`
+                        }
                         alt={item.name}
                       />
                     </div>
