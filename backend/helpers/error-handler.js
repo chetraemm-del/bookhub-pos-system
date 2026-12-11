@@ -1,4 +1,5 @@
 const errorHandler = (err, req , res, next)=>{
+    console.error('ERROR DETAILS:', err);
     let statusCode = 500
     let errorMessage = 'Server Error'
 
