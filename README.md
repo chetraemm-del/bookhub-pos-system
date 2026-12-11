@@ -8,6 +8,21 @@ It includes a dashboard for monitoring business activities and generating useful
 
 This project was developed as an academic learning project by following the instructor's guidance and implementing the concepts learned throughout the course.
 
+## Live Demo
+
+**Live Demo:** [BookHub POS System](https://bookhub-pos-system-p2y5.vercel.app)
+
+### Demo Accounts
+
+Use the following accounts to explore the system:
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@demo.com | admin123 |
+| Cashier | cashier@demo.com | cashier123 |
+
+**Note:** These accounts are provided for demonstration purposes only. Please do not use them for real business operations.
+
 ## Features
 
 - **Dashboard** – View business statistics and sales-related information.
