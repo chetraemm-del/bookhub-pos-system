@@ -22,14 +22,17 @@ const { default: helmet } = require("helmet")
 const { default: rateLimit } = require("express-rate-limit")
 const cors = require('cors')
 
+
 const allowedOrigins = [
     process.env.LOCAL_DOMAIN,
     process.env.CLIENT_DOMAIN,
+    process.env.DEMO_CLIENT_DOMAIN,
     'http://localhost:5173',
-        'http://127.0.0.1:5173',
-        'http://localhost:5174',
-        'http://127.0.0.1:5174',
-]
+    'http://127.0.0.1:5173',
+    'http://localhost:5174',
+    'http://127.0.0.1:5174',
+].filter(Boolean);
+
 
 app.use(cors({
     origin: (origin, callback) => {
